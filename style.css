@@ -14,12 +14,6 @@ body {
     display:grid;
     grid-template-columns: 1fr;
     gap:20px;
-}   
-@media (min-width:900px) {
-    body {
-    max-width:1400px;
-    margin:0 auto;
-    }     
 }
 header{
     background-color:black;
@@ -34,30 +28,39 @@ footer {
     text-shadow: 1px 1px 2px #000000;
     padding:15px;
 }  
-nav ul{
+nav {
+    width: 100%;
+}
+nav ul {
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
     list-style: none;
-    gap: 1rem;
-    margin: 1rem 0;
+    gap: 0.75rem;
+    margin: 1rem auto;
     padding: 0;
-    justify-content: center;
-} 
+    width: 100%;
+    max-width: 400px; /* Keeps mobile buttons neatly centered and proportional */
+}
+nav li {
+    width: 100%;
+}
 nav a {
-        text-decoration: none;
-        color: white;
-        background-color: blue;
-        padding: 1rem;
-        font-size: 1.3em;
-        font-weight: bold;
-        text-transform: uppercase;
-        text-align: center;
-        display:block;
-    }   
-    nav a:hover {
-        background-color: #242424;
-        color: blue;
-    }   
+    text-decoration: none;
+    color: white;
+    background-color: blue;
+    padding: 0.9rem 1.25rem;
+    font-size: 1.15rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    text-align: center;
+    display: block;
+    box-sizing: border-box;
+    border-radius: 4px;
+}
+nav a:hover {
+    background-color: #242424;
+    color: blue;
+}
     main {
         padding: 1rem;
     }
@@ -132,16 +135,28 @@ footer p {
         max-width: 1200px;
         margin: 0 auto;
     }
-}
     .gym-card {
         padding: 30px;
     }
-
     .gym-card img {
         height: 400px;
         object-fit: cover;
     }
-
     h1 {
         font-size: 42px;
     }
+    nav ul {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        max-width: 100%;
+        gap: 1rem;
+    }
+    nav li {
+        width: auto;
+    }
+    nav a {
+        font-size: 1.3rem;
+        padding: 1rem 1.5rem;
+    }
+}
